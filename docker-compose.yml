@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  stt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stt-service:latest
+    container_name: stt-service
+    restart: unless-stopped
+    ports:
+      - "8010:8000"
+    volumes:
+      - ./models:/app/models
+    environment:
+      DEFAULT_MODEL: medium      # yaxshiroq sifat
+      COMPUTE_TYPE: int8
+      CPU_THREADS: "8"           # har bir model instance uchun thread soni
+      POOL_SIZE: "2"             # 2 instance x 8 threads = 16 core
+      MAX_CONCURRENT: "6"        # peak 5-10 da ba'zilari biroz kutadi
+    deploy:
+      resources:
+        limits:
+          memory: 8G             # 2 x medium (~2.5GB) + overhead
