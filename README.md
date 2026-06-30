@@ -124,19 +124,11 @@ Agar real loadda `queue_wait_ms` doimiy yuqori chiqsa (masalan >1000ms):
 `medium`ga o'tsangiz ~10GB kerak bo'ladi — `POOL_SIZE`ni 2 ga tushirish
 kerak bo'lishi mumkin (concurrency pasayadi).
 
-## Sizning fine-tuned modelni ulash
-
-```yaml
-environment:
-  MODEL_PATH: "rubaistt-md-13-04-2026"
-  DEFAULT_MODEL: "rubaistt-md-13-04-2026"
-```
-
 `transformers` formatidan CTranslate2 ga konvert:
 ```bash
 ct2-transformers-converter \
-  --model /path/to/your/whisper-model \
-  --output_dir ./models/rubaistt-md-13-04-2026 \
+  --model /path/to/your/model \
+  --output_dir ./models/model-converted \
   --quantization int8
 ```
 
